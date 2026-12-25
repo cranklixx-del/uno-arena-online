@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b13">
+<title>UNO ZERO · Version wählen</title>
+<style>
+:root{color-scheme:dark;--bg:#080b13;--panel:#141e30;--line:#35445f;--gold:#ffd36b;--muted:#a8b4c8;--ink:#f7f8fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#263d63 0,transparent 42%),radial-gradient(ellipse at 95% 100%,#3b1e2c 0,transparent 38%),var(--bg);color:var(--ink);font:14px Inter,system-ui,sans-serif}
+main{width:min(980px,calc(100% - 32px));margin:auto;padding:24px 0 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 22px;border-bottom:1px solid var(--line)}
+.brand{font-size:12px;font-weight:950;letter-spacing:2px}.brand em{color:var(--gold);font-style:normal}
+a{color:inherit;text-decoration:none}.back{padding:9px 12px;border:1px solid var(--line);border-radius:10px;color:#dce5f4;font-size:10px;font-weight:900}
+.hero{padding:50px 0 28px}.kicker{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(38px,7vw,66px);letter-spacing:-2.7px;line-height:.98;margin:13px 0}.hero h1 span{display:block;color:var(--gold)}.hero p{max-width:680px;color:#b9c6d9;line-height:1.75}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;min-height:310px;padding:23px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#1b2a43,#111a2b);box-shadow:0 20px 50px #0004;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#9c824d}
+.card.primary{background:radial-gradient(ellipse at 80% 0%,#455d84 0,transparent 55%),linear-gradient(145deg,#233a5b,#111b2d)}
+.card.app{background:radial-gradient(ellipse at 85% 0%,#704a2b 0,transparent 55%),linear-gradient(145deg,#34291f,#171c28)}
+.symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#ffe08a;color:#20283a;font-size:26px;font-weight:1000;box-shadow:0 8px 22px #0004}
+.tag{margin-top:22px;color:var(--gold);font-size:9px;font-weight:950;letter-spacing:1.7px}
+h2{font-size:24px;margin:8px 0 7px;letter-spacing:-.7px}
+.desc{color:#b4c1d5;line-height:1.65;font-size:12px;max-width:440px}
+.features{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.features span{padding:6px 8px;border:1px solid #ffffff20;border-radius:99px;color:#d8e1ef;font-size:9px}
+.action{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px;color:var(--gold);font-size:10px;font-weight:950;letter-spacing:1px}
+.action b{font-size:21px}
+.note{margin-top:18px;padding:15px 17px;border:1px solid #394b67;border-radius:14px;background:#101a2b;color:#9eacc2;font-size:11px;line-height:1.65}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card{min-height:270px}.hero{padding-top:35px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">UNO <em>ARENA</em> · ZERO</div><a class="back" href="./index.html">← ZUR ARENA</a></header>
+<section class="hero"><div class="kicker">EINE SPIELVARIANTE · ZWEI OBERFLÄCHEN</div><h1><span>UNO ZERO.</span>Wähle deine Version.</h1><p>Beide Versionen gehören zu UNO ZERO und nutzen unterschiedliche Oberflächen. Der Web-Spielzettel enthält die erweiterten Wertungsmodi und das Spielarchiv. Die App-Version bietet eine native Oberfläche für iOS und Android sowie eine Browser-Vorschau.</p></section>
+<section class="grid">
+<a class="card primary" id="webVersion" href="https://cranklixx-del.github.io/uno-zero/">
+<div class="symbol">0</div><div class="tag">ERWEITERTER WEB-SPIELZETTEL</div><h2>UNO ZERO · Web</h2><p class="desc">Punkte nach jeder Runde eintragen, 5–12 Runden und Sonderwertungen nutzen, Rekorde speichern und Partien wiederherstellen.</p><div class="features"><span>5–12 Runden</span><span>Spielmodi</span><span>Archiv & Rekorde</span><span>Backup</span></div><div class="action"><span>WEB-SPIELZETTEL ÖFFNEN</span><b>↗</b></div></a>
+<a class="card app" id="appVersion" href="https://cranklixx-del.github.io/uno-zero/">
+<div class="symbol">▣</div><div class="tag">NATIVE APP · BROWSER-VORSCHAU</div><h2>UNO ZERO · App</h2><p class="desc">Die App-Oberfläche mit Spielzettel, Verlauf, Regeln und gemeinsamem Arena-Profil. Die native iOS- und Android-Version wird aus demselben Expo-Projekt gebaut.</p><div class="features"><span>iOS</span><span>Android</span><span>Browser-Vorschau</span><span>Arena-Profil</span></div><div class="action"><span>APP-VERSION ÖFFNEN</span><b>↗</b></div></a>
+</section>
+<div class="note" id="localNote">Die App-Vorschau wird nur auf deinem PC angezeigt. Die veröffentlichten Websites bleiben unverändert. Beide Versionen speichern ihre eigenen Spielstände; eine automatische Migration zwischen den beiden Oberflächen ist nicht eingerichtet.</div>
+</main>
+<script>
+if(['localhost','127.0.0.1'].includes(location.hostname)){
+  document.getElementById('webVersion').href='http://localhost:8093/';
+  document.getElementById('appVersion').href='http://localhost:8092/';
+  document.getElementById('localNote').textContent='Lokale Vorschau: Web-Spielzettel auf Port 8093 · App-Webvorschau auf Port 8092. Beide Varianten teilen das UNO-Arena-Profil und übermitteln abgeschlossene Ergebnisse, sobald du angemeldet bist. Die Spielstände bleiben getrennt. Signierte APK-/IPA-Installationsdateien sind noch nicht erstellt; dafuer sind Build- und Signaturdaten erforderlich.';
+}else{
+  document.getElementById('appVersion').style.display='none';
+  document.getElementById('localNote').textContent='Die veröffentlichte App-Webseite ist noch nicht eingerichtet. Die native iOS- und Android-App kann lokal aus dem Expo-Projekt gebaut werden. Die veröffentlichte Web-Version bleibt der erweiterte UNO-ZERO-Spielzettel.';
+}
+</script>
+</body></html>
